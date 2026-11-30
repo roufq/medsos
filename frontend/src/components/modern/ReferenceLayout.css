@@ -194,7 +194,7 @@
 .reference-shop-side .reference-shop-side-banner > button { width: fit-content; background: #c3d5ff; border-radius: 30px; margin-top: 18px; }
 @media (min-width: 1650px) { .reference-shop-grid { grid-template-columns: repeat(5,minmax(0,1fr)); } }
 @media (max-width: 1300px) { .reference-shop-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } .reference-shop-heading { align-items: start; flex-direction: column; gap: 18px; } .reference-shop-banner { max-width: none; width: 100%; } }
-@media (max-width: 1023px) { .reference-shop { display: block; } .reference-shop-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .reference-shop-side { margin-top: 25px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; } .video-reference-layout { display: block; } .video-reference-recommendations { border: 0; padding: 24px 0 0; } .video-reference-popular { grid-template-columns: repeat(2,minmax(0,1fr)); } .reference-search { display: flex; flex-direction: column; } .reference-search-main { width: 100%; } .reference-search-filters { width: 100%; position: static; max-height: none; order: -1; } .discovery-toolbar { flex-wrap: wrap; } .discovery-users { grid-template-columns: repeat(2,minmax(0,1fr)); } .discovery-masonry { columns: 2; } .profile-summary { flex-wrap: wrap; } .poster-app .poster-top-nav { gap: 14px; } }
+@media (max-width: 1023px) { .reference-shop { display: block; } .reference-shop-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .reference-shop-side { margin-top: 25px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; } .video-reference-layout { display: block; } .video-reference-feature { grid-template-columns: minmax(0,1fr); gap: 16px; } .video-reference-recommendations { border: 0; padding: 24px 0 0; } .video-reference-popular { grid-template-columns: repeat(2,minmax(0,1fr)); } .reference-search { display: flex; flex-direction: column; } .reference-search-main { width: 100%; } .reference-search-filters { width: 100%; position: static; max-height: none; order: -1; } .discovery-toolbar { flex-wrap: wrap; } .discovery-users { grid-template-columns: repeat(2,minmax(0,1fr)); } .discovery-masonry { columns: 2; } .profile-summary { flex-wrap: wrap; } .poster-app .poster-top-nav { gap: 14px; } }
 @media (max-width: 767px) {
   .poster-app .poster-main { padding: 18px 12px 90px; }
   .poster-app .poster-header { height: 60px; }
@@ -211,7 +211,17 @@
   .discovery-actions { gap: 9px; }
   .discovery-author strong { font-size: 9px; }
   .discovery-users { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .video-reference-popular { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .video-reference-layout, .video-reference-main, .video-reference-section { width: 100%; max-width: 100%; overflow-x: hidden; }
+  .video-reference-topics { max-width: 100%; padding-bottom: 12px; margin-bottom: 8px; scrollbar-width: none; }
+  .video-reference-topics::-webkit-scrollbar { display: none; }
+  .video-reference-topics button { padding: 7px 14px; font-size: 11px; }
+  .video-reference-feature { grid-template-columns: minmax(0,1fr); gap: 12px; width: 100%; max-width: 100%; }
+  .video-reference-feature > .video-player { width: 100%; max-width: 100%; }
+  .video-reference-feature-copy { width: 100%; max-width: 100%; overflow: hidden; }
+  .video-reference-feature-copy .poster-post > h3 { font-size: 18px; }
+  .video-reference-popular { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; width: 100%; }
+  .video-reference-shorts { grid-auto-columns: minmax(135px, 43%); max-width: 100%; scrollbar-width: none; }
+  .video-reference-shorts::-webkit-scrollbar { display: none; }
   .reference-shop-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
   .reference-shop-side { display: block; }
   .reference-shop-heading h1 { font-size: 25px; }

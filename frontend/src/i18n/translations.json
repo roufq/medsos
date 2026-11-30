@@ -6754,5 +6754,273 @@
   "Advertisement deleted": {
     "id": "Iklan berhasil dihapus.",
     "en": "Advertisement deleted"
+  },
+  "About Us": {
+    "id": "Tentang Kami",
+    "en": "About Us"
+  },
+  "Terms & Conditions": {
+    "id": "Syarat & Ketentuan",
+    "en": "Terms & Conditions"
+  },
+  "Terms and Conditions": {
+    "id": "Syarat dan Ketentuan",
+    "en": "Terms and Conditions"
+  },
+  "Privacy Policy": {
+    "id": "Kebijakan Privasi",
+    "en": "Privacy Policy"
+  },
+  "Advertise": {
+    "id": "Beriklan",
+    "en": "Advertise"
+  },
+  "Investor Relations": {
+    "id": "Hubungan Investor",
+    "en": "Investor Relations"
+  },
+  "Sitemaps.xml": {
+    "id": "Sitemaps.xml",
+    "en": "Sitemaps.xml"
+  },
+  "Sitemaps Directory": {
+    "id": "Direktori Sitemaps",
+    "en": "Sitemaps Directory"
+  },
+  "Sitemaps.xml Directory": {
+    "id": "Direktori Sitemaps.xml",
+    "en": "Sitemaps.xml Directory"
+  },
+  "About & Support": {
+    "id": "Tentang & Bantuan",
+    "en": "About & Support"
+  },
+  "Hapus postingan ini? Tindakan ini tidak bisa dibatalkan.": {
+    "id": "Hapus postingan ini? Tindakan ini tidak bisa dibatalkan.",
+    "en": "Delete this post? This action cannot be undone."
+  },
+  "Buka situs": {
+    "id": "Buka situs",
+    "en": "Visit site"
+  },
+  "Sembunyikan komentar": {
+    "id": "Sembunyikan komentar",
+    "en": "Hide comments"
+  },
+  "Lihat komentar": {
+    "id": "Lihat komentar",
+    "en": "View comments"
+  },
+  "Lainnya untuk dijelajahi": {
+    "id": "Lainnya untuk dijelajahi",
+    "en": "More to explore"
+  },
+  "Navigasi informasi platform": {
+    "id": "Navigasi informasi platform",
+    "en": "Platform information navigation"
+  },
+  "Tentang postter.us": {
+    "id": "Tentang postter.us",
+    "en": "About postter.us"
+  },
+  "Ruang Terbuka untuk Cerita, Visual, Video, dan Karya Komunitas": {
+    "id": "Ruang Terbuka untuk Cerita, Visual, Video, dan Karya Komunitas",
+    "en": "An Open Space for Community Stories, Visuals, Videos, and Creations"
+  },
+  "postter.us adalah platform sosial modern yang menggabungkan feed komunitas, eksplorasi visual, streaming video & Shorts, serta katalog Shop dalam satu ekosistem yang cepat, transparan, dan mudah diakses siapa saja.": {
+    "id": "postter.us adalah platform sosial modern yang menggabungkan feed komunitas, eksplorasi visual, streaming video & Shorts, serta katalog Shop dalam satu ekosistem yang cepat, transparan, dan mudah diakses siapa saja.",
+    "en": "postter.us is a modern social platform combining community feeds, visual discovery, video & Shorts streaming, and a Shop catalog in a fast, transparent, and accessible ecosystem."
+  },
+  "Visi & Komitmen Kami": {
+    "id": "Visi & Komitmen Kami",
+    "en": "Our Vision & Commitment"
+  },
+  "Kami membangun postter.us dengan prinsip bahwa karya kreatif dan produk komunitas layak ditemukan secara organik. Kami menjaga keamanan pengguna melalui moderasi berlapis, kontrol privasi akun penuh, dan autentikasi dua faktor.": {
+    "id": "Kami membangun postter.us dengan prinsip bahwa karya kreatif dan produk komunitas layak ditemukan secara organik. Kami menjaga keamanan pengguna melalui moderasi berlapis, kontrol privasi akun penuh, dan autentikasi dua faktor.",
+    "en": "We built postter.us on the principle that creative works and community products deserve organic discovery. We protect users with layered moderation, full account privacy controls, and two-factor authentication."
+  },
+  "Jelajahi Komunitas": {
+    "id": "Jelajahi Komunitas",
+    "en": "Explore Community"
+  },
+  "Beriklan Bersama Kami": {
+    "id": "Beriklan Bersama Kami",
+    "en": "Advertise With Us"
+  },
+  "Syarat dan Ketentuan Penggunaan postter.us": {
+    "id": "Syarat dan Ketentuan Penggunaan postter.us",
+    "en": "postter.us Terms and Conditions of Use"
+  },
+  "Berlaku efektif untuk seluruh pengguna, kreator, pengiklan, dan pengunjung publik.": {
+    "id": "Berlaku efektif untuk seluruh pengguna, kreator, pengiklan, dan pengunjung publik.",
+    "en": "Effective for all users, creators, advertisers, and public visitors."
+  },
+  "Kebijakan Privasi & Perlindungan Data": {
+    "id": "Kebijakan Privasi & Perlindungan Data",
+    "en": "Privacy Policy & Data Protection"
+  },
+  "Bagaimana postter.us menjaga keamanan data pribadi, sesi, dan privasi konten Anda.": {
+    "id": "Bagaimana postter.us menjaga keamanan data pribadi, sesi, dan privasi konten Anda.",
+    "en": "How postter.us safeguards your personal data, sessions, and content privacy."
+  },
+  "Postter Advertising Solutions": {
+    "id": "Solusi Periklanan Postter",
+    "en": "Postter Advertising Solutions"
+  },
+  "Jangkau Audiens, Kreator, dan Pembeli di postter.us": {
+    "id": "Jangkau Audiens, Kreator, dan Pembeli di postter.us",
+    "en": "Reach Audiences, Creators, and Buyers on postter.us"
+  },
+  "Pasang kampanye banner atau konten bersponsor di lokasi strategis dengan pelacakan impresi dan klik transparan secara real-time.": {
+    "id": "Pasang kampanye banner atau konten bersponsor di lokasi strategis dengan pelacakan impresi dan klik transparan secara real-time.",
+    "en": "Launch banner campaigns or sponsored content across strategic placements with transparent real-time impression and click tracking."
+  },
+  "Formulir Pengajuan Kampanye Iklan": {
+    "id": "Formulir Pengajuan Kampanye Iklan",
+    "en": "Ad Campaign Inquiry Form"
+  },
+  "Pengajuan Anda akan otomatis masuk ke dashboard Admin Ads sebagai draf kampanye untuk ditinjau dan diaktifkan.": {
+    "id": "Pengajuan Anda akan otomatis masuk ke dashboard Admin Ads sebagai draf kampanye untuk ditinjau dan diaktifkan.",
+    "en": "Your submission will automatically enter the Admin Ads dashboard as a campaign draft for review and activation."
+  },
+  "Pengajuan Kampanye Diterima!": {
+    "id": "Pengajuan Kampanye Diterima!",
+    "en": "Campaign Submission Received!"
+  },
+  "Kirim Pengajuan Lainnya": {
+    "id": "Kirim Pengajuan Lainnya",
+    "en": "Submit Another Campaign"
+  },
+  "Nama Brand / Perusahaan": {
+    "id": "Nama Brand / Perusahaan",
+    "en": "Brand / Company Name"
+  },
+  "Email Bisnis": {
+    "id": "Email Bisnis",
+    "en": "Business Email"
+  },
+  "Nomor Kontak / WhatsApp": {
+    "id": "Nomor Kontak / WhatsApp",
+    "en": "Contact Number / WhatsApp"
+  },
+  "Lokasi Penempatan (Placement)": {
+    "id": "Lokasi Penempatan (Placement)",
+    "en": "Ad Placement"
+  },
+  "URL Tujuan Saat Iklan Diklik": {
+    "id": "URL Tujuan Saat Iklan Diklik",
+    "en": "Destination URL on Click"
+  },
+  "URL Gambar Banner (Opsional)": {
+    "id": "URL Gambar Banner (Opsional)",
+    "en": "Banner Image URL (Optional)"
+  },
+  "Tanggal Mulai": {
+    "id": "Tanggal Mulai",
+    "en": "Start Date"
+  },
+  "Tanggal Selesai": {
+    "id": "Tanggal Selesai",
+    "en": "End Date"
+  },
+  "Pesan / Brief Kampanye": {
+    "id": "Pesan / Brief Kampanye",
+    "en": "Campaign Brief / Notes"
+  },
+  "Tuliskan target audiens, judul promo, atau kebutuhan khusus kampanye Anda…": {
+    "id": "Tuliskan target audiens, judul promo, atau kebutuhan khusus kampanye Anda…",
+    "en": "Describe your target audience, promo title, or specific campaign requirements…"
+  },
+  "Mengirim…": {
+    "id": "Mengirim…",
+    "en": "Submitting…"
+  },
+  "Kirim Pengajuan Iklan": {
+    "id": "Kirim Pengajuan Iklan",
+    "en": "Submit Ad Inquiry"
+  },
+  "Membangun Masa Depan Social Discovery & Komersial Komunitas": {
+    "id": "Membangun Masa Depan Social Discovery & Komersial Komunitas",
+    "en": "Building the Future of Social Discovery & Community Commerce"
+  },
+  "Informasi tata kelola perusahaan, prospek pertumbuhan, model bisnis, dan kontak kemitraan strategis postter.us.": {
+    "id": "Informasi tata kelola perusahaan, prospek pertumbuhan, model bisnis, dan kontak kemitraan strategis postter.us.",
+    "en": "Corporate governance, growth outlook, business model, and strategic partnership contacts for postter.us."
+  },
+  "Ikhtisar Strategis & Tata Kelola": {
+    "id": "Ikhtisar Strategis & Tata Kelola",
+    "en": "Strategic Overview & Governance"
+  },
+  "Pendapatan Berulang (Recurring Revenue): 8 tingkatan paket langganan kreator dengan siklus 1, 3, 6, 9, dan 12 bulan.": {
+    "id": "Pendapatan Berulang (Recurring Revenue): 8 tingkatan paket langganan kreator dengan siklus 1, 3, 6, 9, dan 12 bulan.",
+    "en": "Recurring Revenue: 8 creator subscription tiers across 1, 3, 6, 9, and 12-month billing cycles."
+  },
+  "Periklanan Terukur: 5 titik penempatan iklan (Top Banner, Feed, Sidebar, Profile, Explore) dengan metrik impresi dan CTR langsung.": {
+    "id": "Periklanan Terukur: 5 titik penempatan iklan (Top Banner, Feed, Sidebar, Profile, Explore) dengan metrik impresi dan CTR langsung.",
+    "en": "Measurable Advertising: 5 ad placements (Top Banner, Feed, Sidebar, Profile, Explore) with live impression and CTR metrics."
+  },
+  "Keamanan & Kepatuhan: Audit aktivitas administrator, perlindungan CSRF/JWT HttpOnly, serta moderasi laporan komunitas terpusat.": {
+    "id": "Keamanan & Kepatuhan: Audit aktivitas administrator, perlindungan CSRF/JWT HttpOnly, serta moderasi laporan komunitas terpusat.",
+    "en": "Security & Compliance: Administrator activity auditing, HttpOnly JWT/CSRF protection, and centralized community report moderation."
+  },
+  "Kontak Hubungan Investor & Kemitraan": {
+    "id": "Kontak Hubungan Investor & Kemitraan",
+    "en": "Investor Relations & Partnership Contact"
+  },
+  "Untuk permintaan dek presentasi investor (pitch deck), laporan kinerja kuartalan, atau diskusi kemitraan strategis, silakan hubungi tim manajemen kami.": {
+    "id": "Untuk permintaan dek presentasi investor (pitch deck), laporan kinerja kuartalan, atau diskusi kemitraan strategis, silakan hubungi tim manajemen kami.",
+    "en": "For investor pitch decks, quarterly performance reports, or strategic partnership inquiries, please contact our management team."
+  },
+  "Kemitraan Komersial": {
+    "id": "Kemitraan Komersial",
+    "en": "Commercial Partnerships"
+  },
+  "Direktori Peta Situs & Indeks Halaman Publik": {
+    "id": "Direktori Peta Situs & Indeks Halaman Publik",
+    "en": "Sitemap Directory & Public Page Index"
+  },
+  "Daftar lengkap halaman publik, kategori topik, kreator aktif, dan postingan publik yang terindeks di dalam Sitemap XML postter.us.": {
+    "id": "Daftar lengkap halaman publik, kategori topik, kreator aktif, dan postingan publik yang terindeks di dalam Sitemap XML postter.us.",
+    "en": "Complete directory of public pages, topic categories, active creators, and public posts indexed in the postter.us XML Sitemap."
+  },
+  "Buka /sitemap.xml (XML Feed)": {
+    "id": "Buka /sitemap.xml (XML Feed)",
+    "en": "Open /sitemap.xml (XML Feed)"
+  },
+  "Halaman Utama & Informasi Platform": {
+    "id": "Halaman Utama & Informasi Platform",
+    "en": "Core Pages & Platform Information"
+  },
+  "Direktori Topik & Kategori Explore": {
+    "id": "Direktori Topik & Kategori Explore",
+    "en": "Explore Topics & Category Directory"
+  },
+  "Profil Kreator Publik Terbaru": {
+    "id": "Profil Kreator Publik Terbaru",
+    "en": "Latest Public Creator Profiles"
+  },
+  "Memuat direktori…": {
+    "id": "Memuat direktori…",
+    "en": "Loading directory…"
+  },
+  "Belum ada profil publik yang terdaftar.": {
+    "id": "Belum ada profil publik yang terdaftar.",
+    "en": "No public profiles registered yet."
+  },
+  "Postingan, Video & Produk Publik Terbaru": {
+    "id": "Postingan, Video & Produk Publik Terbaru",
+    "en": "Latest Public Posts, Videos & Products"
+  },
+  "Postingan Publik": {
+    "id": "Postingan Publik",
+    "en": "Public Post"
+  },
+  "Belum ada postingan publik yang terindeks.": {
+    "id": "Belum ada postingan publik yang terindeks.",
+    "en": "No public posts indexed yet."
+  },
+  "Halaman produk": {
+    "id": "Halaman produk",
+    "en": "Product pages"
   }
 }

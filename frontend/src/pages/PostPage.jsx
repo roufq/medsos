@@ -222,11 +222,11 @@ export default function PostPage() {
                     <Heart className={`w-5 h-5 ${post.is_liked_by_me ? 'fill-current' : ''}`} />
                     <span>{post.likes_count || 0}</span>
                   </button>
-                  <button type="button" onClick={() => user ? setCommentsOpen(v => !v) : navigate('/login')} className="inline-flex items-center gap-1.5 py-1.5 px-2 rounded-full hover:bg-surface-container-low">
+                  <button type="button" onClick={() => setCommentsOpen(v => !v)} className="inline-flex items-center gap-1.5 py-1.5 px-2 rounded-full hover:bg-surface-container-low">
                     <MessageCircle className="w-5 h-5" />
                     <span>{post.comments_count || 0}</span>
                   </button>
-                  <button type="button" onClick={() => setModal('share')} aria-label={t('Bagikan')} className="p-2 rounded-full hover:bg-surface-container-low">
+                  <button type="button" onClick={async () => { if (user) setModal('share'); else await copyToClipboard(new URL(postUrl(post), window.location.origin).href); }} aria-label={t('Bagikan')} className="p-2 rounded-full hover:bg-surface-container-low">
                     <Share2 className="w-5 h-5" />
                   </button>
                   <div className="relative">
@@ -235,12 +235,12 @@ export default function PostPage() {
                     </button>
                     {menuOpen && (
                       <div className="absolute right-0 sm:left-0 sm:right-auto top-10 z-20 w-48 max-w-[calc(100vw-2rem)] rounded-xl border border-border-subtle bg-white dark:bg-surface-card py-1 shadow-lg text-sm">
-                        <button type="button" onClick={() => { setMenuOpen(false); setModal('repost'); }} className="w-full flex items-center gap-2 px-3 py-2 hover:bg-surface-container-low"><Repeat2 className="w-4 h-4" />Repost</button>
-                        <button type="button" onClick={async () => { setMenuOpen(false); const r = await postApi.share(token, 'copy'); await copyToClipboard(r.share_url); }} className="w-full flex items-center gap-2 px-3 py-2 hover:bg-surface-container-low"><LinkIcon className="w-4 h-4" />{t('Salin link')}</button>
-                        {post.visibility !== 'followers' && <button type="button" onClick={() => { setMenuOpen(false); setModal('embed'); }} className="w-full flex items-center gap-2 px-3 py-2 hover:bg-surface-container-low"><Code className="w-4 h-4" />Embed</button>}
+                        <button type="button" onClick={() => { setMenuOpen(false); if (!user) { navigate('/login'); return; } setModal('repost'); }} className="w-full flex items-center gap-2 px-3 py-2 hover:bg-surface-container-low"><Repeat2 className="w-4 h-4" />Repost</button>
+                        <button type="button" onClick={async () => { setMenuOpen(false); await copyToClipboard(new URL(postUrl(post), window.location.origin).href); }} className="w-full flex items-center gap-2 px-3 py-2 hover:bg-surface-container-low"><LinkIcon className="w-4 h-4" />{t('Salin link')}</button>
+                        {post.visibility !== 'followers' && <button type="button" onClick={() => { setMenuOpen(false); if (!user) { navigate('/login'); return; } setModal('embed'); }} className="w-full flex items-center gap-2 px-3 py-2 hover:bg-surface-container-low"><Code className="w-4 h-4" />Embed</button>}
                         {isMine && <button type="button" onClick={() => { setMenuOpen(false); setModal('edit'); }} className="w-full flex items-center gap-2 px-3 py-2 hover:bg-surface-container-low"><Pencil className="w-4 h-4" />{t('Edit postingan')}</button>}
                         {isMine ? <button type="button" onClick={removePost} className="w-full flex items-center gap-2 px-3 py-2 text-error hover:bg-surface-container-low"><Trash2 className="w-4 h-4" />{t('Hapus postingan')}</button>
-                          : <button type="button" onClick={() => { setMenuOpen(false); setModal('report'); }} className="w-full flex items-center gap-2 px-3 py-2 text-error hover:bg-surface-container-low"><Flag className="w-4 h-4" />{t('Laporkan')}</button>}
+                          : <button type="button" onClick={() => { setMenuOpen(false); if (!user) { navigate('/login'); return; } setModal('report'); }} className="w-full flex items-center gap-2 px-3 py-2 text-error hover:bg-surface-container-low"><Flag className="w-4 h-4" />{t('Laporkan')}</button>}
                       </div>
                     )}
                   </div>

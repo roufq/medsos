@@ -11,32 +11,37 @@ import { postApi } from '../api/postApi';
 import { profileUrl } from '../utils/profileUrl';
 import { timeAgo } from '../utils/postFormat';
 import { useLanguage } from '../context/LanguageContext';
+import { useAuth } from '../context/AuthContext';
 const SIZE = 20;
 
 export default function VideoPage() {
   const { t, language } = useLanguage(), { token } = useParams();
+  const { user, loading: authLoading } = useAuth();
+  const userId = user?.id;
   const navigate = useNavigate(), route = useLocation();
   const [posts,setPosts] = useState([]), [shorts,setShorts] = useState([]), [watching,setWatching] = useState(null);
   const [loading,setLoading] = useState(true), [busy,setBusy] = useState(false), [more,setMore] = useState(false), [error,setError] = useState(''), [topic,setTopic] = useState('all');
-  const requestKey = JSON.stringify([token,language]);
+  const requestKey = JSON.stringify([token,language,userId || '',authLoading]);
   const [loadedRequest,setLoadedRequest] = useState(requestKey);
   if (loadedRequest!==requestKey) {setLoadedRequest(requestKey);setLoading(true);setError('');setWatching(null);setPosts([]);setShorts([]);setMore(false);setTopic('all');}
   useEffect(()=>{
+    if (authLoading) return;
     let active=true;
+    const publicView = !userId;
     const load=async()=>{
       try {
         if(token){
           if(!/^[a-f0-9]{32}$/i.test(token))throw new Error('Video tidak ditemukan.');
           const [post, data] = await Promise.all([
-            postApi.getPost(token),
-            postApi.getFeed(SIZE,0,null,null,'video'),
+            postApi.getPost(token, publicView),
+            postApi.getFeed(SIZE,0,null,null,'video', publicView),
           ]);
           if(!post.media?.some(item=>item.media_type==='video'))throw new Error('Video tidak ditemukan.');
           if(active){setWatching(post);setPosts(data || []);setMore((data || []).length===SIZE);}
         } else {
           const [data, shortPosts] = await Promise.all([
-            postApi.getFeed(SIZE,0,null,null,'video'),
-            postApi.getFeed(SIZE,0,null,null,'shorts'),
+            postApi.getFeed(SIZE,0,null,null,'video', publicView),
+            postApi.getFeed(SIZE,0,null,null,'shorts', publicView),
           ]);
           if(active){setPosts(data || []);setMore((data || []).length===SIZE);setShorts(shortPosts || []);}
         }
@@ -44,7 +49,7 @@ export default function VideoPage() {
       finally{if(active)setLoading(false);}
     };
     load();return()=>{active=false;};
-  },[token,language]);
+  },[token,language,userId,authLoading]);
   const topics = useMemo(() => [...new Set(posts.flatMap(post=>(post.hashtags || []).map(item=>item.tag)))].slice(0,10), [posts]);
   const videos = useMemo(() => posts.filter(post=>post.media?.some(item=>item.media_type==='video') && (topic==='all' || post.hashtags?.some(item=>item.tag===topic))), [posts, topic]);
   const featured = useMemo(() => token?watching:videos.find(post=>post.media?.some(item=>item.media_type==='video' && !item.is_short)) || videos[0], [token, watching, videos]);
@@ -55,7 +60,7 @@ export default function VideoPage() {
   const number=value=>new Intl.NumberFormat(language==='en'?'en-US':'id-ID',{notation:'compact',maximumFractionDigits:1}).format(value || 0);
   const loadMore=async()=>{
     if(busy || !posts.length)return;setBusy(true);setError('');
-    try{const data=await postApi.getFeed(SIZE,0,null,posts.at(-1).id,'video');setPosts(current=>uniquePosts([...current,...(data || [])]));setMore((data || []).length===SIZE);}
+    try{const data=await postApi.getFeed(SIZE,0,null,posts.at(-1).id,'video',!userId);setPosts(current=>uniquePosts([...current,...(data || [])]));setMore((data || []).length===SIZE);}
     catch(e){setError(e.response?.data?.error || 'Gagal memuat video.');}finally{setBusy(false);}
   };
   const card=(post,short=false)=><article key={post.id} className={short?'video-reference-short':'video-reference-card'}><VideoPlayer post={post} preview/><Link to={watchUrl(post)}><h3>{post.title || t('Video')}</h3></Link><Link className="video-reference-author" to={profileUrl(post.user || {})}>{post.user?.avatar_url && <img src={post.user.avatar_url} alt="" loading="lazy"/>}{post.user?.name}{post.user?.is_blue_verified && <VerifiedBadge size={13} className="ml-1"/>}</Link><small>{number(post.views_count)} {t('views')} · {timeAgo(post.created_at,language)}</small></article>;

@@ -32,8 +32,8 @@ api.interceptors.request.use((config) => {
 });
 
 // Pages reachable without a session; never bounce these back to /login.
-const PUBLIC_PATHS = ['/login', '/register', '/forgot-password', '/thanks'];
-const onPublicPage = () => { const path = window.location.pathname; return PUBLIC_PATHS.some((prefix) => path.startsWith(prefix)) || path === '/' || ['/explore','/home','/shop'].includes(path) || /^\/(?:profile|u|post|posts)\//.test(path) || /^\/[A-Za-z0-9_.-]+\/?$/.test(path) && !['/settings','/pricing','/messages','/notifications','/saved','/shop','/videos','/network','/analytics'].includes(path); };
+const PUBLIC_PATHS = ['/login', '/register', '/forgot-password', '/thanks', '/about', '/terms', '/advertise', '/sitemaps', '/privacy', '/investor-relations', '/investors', '/videos', '/shorts', '/shop'];
+const onPublicPage = () => { const path = window.location.pathname; return PUBLIC_PATHS.some((prefix) => path.startsWith(prefix)) || path === '/' || ['/explore','/home','/shop','/videos','/about','/terms','/advertise','/sitemaps','/privacy','/investor-relations'].includes(path) || /^\/(?:profile|u|post|posts|videos)\//.test(path) || /^\/[A-Za-z0-9_.-]+\/?$/.test(path) && !['/settings','/pricing','/messages','/notifications','/saved','/network','/analytics'].includes(path); };
 
 function goToLogin(reason) {
   if (onPublicPage()) return;

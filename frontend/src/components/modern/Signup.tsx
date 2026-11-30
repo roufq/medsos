@@ -2,6 +2,7 @@ import {useFeedbackState} from '../../hooks/useFeedbackState';
 import { useState, FormEvent, useEffect } from 'react';
 import { Eye, EyeOff, Mail, Lock, Phone, User, Calendar, MapPin, ChevronDown, Loader2 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { Link } from 'react-router-dom';
 import AuthLayout from './AuthLayout';
 import { REGISTRATION_COUNTRIES, loadRegistrationRegions, phoneCountryForCode } from '../../utils/registrationRegions';
 
@@ -384,7 +385,7 @@ export default function Signup({ onRegister, onNavigateToLogin }: SignupProps) {
           <div className="flex items-center gap-2.5 pt-2">
             <input type="checkbox" aria-label={t("Syarat dan Ketentuan")} checked={agree} onChange={e => setAgree(e.target.checked)} required className="w-[15px] h-[15px] shrink-0 accent-gray-900" />
             <p className="text-[11px] text-text-secondary leading-tight">
-              {t("Saya menyetujui")} <a href="#" className="auth-link font-semibold hover:underline">{t("Syarat dan Ketentuan")}</a> {t("serta")} <a href="#" className="auth-link font-semibold hover:underline">{t("Kebijakan Privasi")}</a> {t("Postter.")}
+              {t("Saya menyetujui")} <Link to="/terms" target="_blank" rel="noopener noreferrer" className="auth-link font-semibold hover:underline">{t("Syarat dan Ketentuan")}</Link> {t("serta")} <Link to="/privacy" target="_blank" rel="noopener noreferrer" className="auth-link font-semibold hover:underline">{t("Kebijakan Privasi")}</Link> {t("Postter.")}
             </p>
           </div>
 

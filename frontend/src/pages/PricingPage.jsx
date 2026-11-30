@@ -1,7 +1,7 @@
 import {useFeedbackState} from '../hooks/useFeedbackState';
 import { useLanguage } from '../context/LanguageContext';
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft, BadgeCheck, Check, Crown, Gift, Headphones, Lock, ShieldCheck,
   Sparkles, TrendingUp, Zap, CreditCard, Mail, Phone, ChevronRight
@@ -483,7 +483,7 @@ export default function PricingPage() {
                       onChange={(e) => setAgreeTerms(e.target.checked)}
                       className="h-4 w-4 accent-indigo-500 rounded"
                     />
-                    <span>{translateUI("I agree to the")}<span className="text-indigo-400 underline">{translateUI("Terms of Service")}</span> {translateUI("and")} <span className="text-indigo-400 underline">{translateUI("Privacy Policy")}</span>.
+                    <span>{translateUI("I agree to the")} <Link to="/terms" target="_blank" rel="noopener noreferrer" className="text-indigo-400 underline">{translateUI("Terms of Service")}</Link> {translateUI("and")} <Link to="/privacy" target="_blank" rel="noopener noreferrer" className="text-indigo-400 underline">{translateUI("Privacy Policy")}</Link>.
                     </span>
                   </label>
                 </div>

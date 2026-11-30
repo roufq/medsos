@@ -60,6 +60,14 @@ func (c *NetworkController) GetSuggestions(ctx http.Context) http.Response {
 	return ctx.Response().Json(200, publicUsers(users))
 }
 
+func (c *NetworkController) PublicSuggestions(ctx http.Context) http.Response {
+	users, err := c.networkRepo.GetSuggestions(0)
+	if err != nil {
+		return ctx.Response().Json(500, http.Json{"error": "Failed to get suggestions"})
+	}
+	return ctx.Response().Json(200, publicUsers(users))
+}
+
 func (c *NetworkController) SendRequest(ctx http.Context) http.Response {
 	followerID, err := authenticatedUserID(ctx)
 	if err != nil {

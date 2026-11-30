@@ -55,7 +55,8 @@ func (h *PostController) PublicFeed(c goravelhttp.Context) goravelhttp.Response 
 		}
 		posts, err = h.postService.GetUserPosts(0, target, limit, offset)
 	} else {
-		posts, err = h.postService.GetFeed(0, limit, offset, before, false, c.Request().Query("kind", ""))
+		kind := c.Request().Query("kind", "")
+		posts, err = h.postService.GetFeed(0, limit, offset, before, kind == "shorts", kind)
 	}
 	if err != nil {
 		return c.Response().Json(500, goravelhttp.Json{"error": "Gagal memuat postingan"})

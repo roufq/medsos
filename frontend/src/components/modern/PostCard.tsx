@@ -121,6 +121,10 @@ function ShopDetails({ shop, post }: { shop: any; post?: any; }) {
   const postToken = post?.public_hash || post?.id;
   const isOwner = sellerId && user?.id && String(sellerId) === String(user.id);
   const openSellerChat = async () => {
+    if (!user) {
+      navigate('/login');
+      return;
+    }
     if (!postToken || chatBusy) return;
     setChatBusy(true);
     try {
@@ -313,6 +317,11 @@ function PostCard({ post: initialPost, onDeleted, onUpdated, onReposted, default
     if (actionBusy) return;
     setMenuOpen(false); setActionBusy(true); setActionNotice(''); setActionError('');
     try {
+      if (!user) {
+        await copyToClipboard(new URL(postUrl(displayPost), window.location.origin).href);
+        setActionNotice('Link berhasil disalin.');
+        return;
+      }
       const outcome = await sharePost(targetOriginToken, 'copy', { share: postApi.share, copy: copyToClipboard });
       if (outcome.counted) updateDisplay({ shares_count: outcome.result.shares_count });
       setActionNotice('Link berhasil disalin.');
@@ -372,8 +381,8 @@ function PostCard({ post: initialPost, onDeleted, onUpdated, onReposted, default
               {isMine && <button type="button" role="menuitem" className={`${menuItem} text-error`} onClick={remove}><Trash2 className="w-4 h-4" />{isRepost ? t("Batalkan repost") : t("Hapus postingan")}</button>}
               <button type="button" role="menuitem" className={menuItem} onClick={toggleSave}>{displayPost.is_saved_by_me ? <BookmarkCheck className="w-4 h-4" /> : <Bookmark className="w-4 h-4" />}{displayPost.is_saved_by_me ? t('Hapus dari tersimpan') : t("Simpan postingan")}</button>
               <button type="button" role="menuitem" className={menuItem} onClick={copyLink}><LinkIcon className="w-4 h-4" />{t("Salin link")}</button>
-              {displayPost.visibility !== 'followers' && <button type="button" role="menuitem" className={menuItem} onClick={() => { setMenuOpen(false); setModal('embed'); }}><Code className="w-4 h-4" />{t("Embed")}</button>}
-              {!isMine && <button type="button" role="menuitem" className={`${menuItem} text-error`} onClick={() => { setMenuOpen(false); setModal('report'); }}><Flag className="w-4 h-4" />{t("Laporkan")}</button>}
+              {displayPost.visibility !== 'followers' && <button type="button" role="menuitem" className={menuItem} onClick={() => { setMenuOpen(false); if (!user) { navigate('/login'); return; } setModal('embed'); }}><Code className="w-4 h-4" />{t("Embed")}</button>}
+              {!isMine && <button type="button" role="menuitem" className={`${menuItem} text-error`} onClick={() => { setMenuOpen(false); if (!user) { navigate('/login'); return; } setModal('report'); }}><Flag className="w-4 h-4" />{t("Laporkan")}</button>}
             </div>
           }
         </div>
@@ -411,7 +420,7 @@ function PostCard({ post: initialPost, onDeleted, onUpdated, onReposted, default
       <div className="flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-xs text-text-secondary pb-3 border-b border-border-subtle/20">
         <span className="flex items-center gap-1"><Heart className="w-3.5 h-3.5 fill-error text-error" />{displayPost.likes_count || 0}</span>
         <span className="flex flex-wrap gap-x-3 gap-y-1">
-          <button type="button" onClick={() => user ? setCommentsOpen((v) => !v) : navigate('/login')} className="hover:underline">{displayPost.comments_count || 0} {t("komentar")}</button>
+          <button type="button" onClick={() => setCommentsOpen((v) => !v)} className="hover:underline">{displayPost.comments_count || 0} {t("komentar")}</button>
           <span>{repostsCount} {t("repost")}</span>
           <span>{displayPost.shares_count || 0} {t("dibagikan")}</span>
           <span className="flex items-center gap-1"><Eye className="w-3.5 h-3.5" />{displayPost.views_count || 0}</span>
@@ -422,13 +431,13 @@ function PostCard({ post: initialPost, onDeleted, onUpdated, onReposted, default
         <button type="button" onClick={toggleLike} className={`flex items-center justify-center gap-1.5 py-2 rounded-xl hover:bg-surface-container-low ${displayPost.is_liked_by_me ? 'text-error' : 'text-text-secondary'}`} aria-pressed={Boolean(displayPost.is_liked_by_me)}>
           <Heart className={`w-4 h-4 ${displayPost.is_liked_by_me ? 'fill-current' : ''}`} /><span>{displayPost.likes_count || 0}</span>
         </button>
-        <button type="button" onClick={() => user ? setCommentsOpen((v) => !v) : navigate('/login')} className={`flex items-center justify-center gap-1.5 py-2 rounded-xl hover:bg-surface-container-low ${commentsOpen ? 'text-primary' : 'text-text-secondary'}`}>
+        <button type="button" onClick={() => setCommentsOpen((v) => !v)} className={`flex items-center justify-center gap-1.5 py-2 rounded-xl hover:bg-surface-container-low ${commentsOpen ? 'text-primary' : 'text-text-secondary'}`}>
           <MessageCircle className="w-4 h-4" /><span>{displayPost.comments_count || 0}</span>
         </button>
-        <button type="button" onClick={() => setModal('repost')} className={`flex items-center justify-center gap-1.5 py-2 rounded-xl hover:bg-surface-container-low ${isRepostedByMe ? 'text-emerald-600 dark:text-emerald-400' : 'text-text-secondary'}`}>
+        <button type="button" onClick={() => user ? setModal('repost') : navigate('/login')} className={`flex items-center justify-center gap-1.5 py-2 rounded-xl hover:bg-surface-container-low ${isRepostedByMe ? 'text-emerald-600 dark:text-emerald-400' : 'text-text-secondary'}`}>
           <Repeat2 className="w-4 h-4" /><span>{repostsCount ? `${repostsCount} ` : ''}<span className="hidden sm:inline">{t("Repost")}</span></span>
         </button>
-        <button type="button" onClick={() => setModal('share')} className="flex items-center justify-center gap-1.5 py-2 rounded-xl hover:bg-surface-container-low text-text-secondary">
+        <button type="button" onClick={() => user ? setModal('share') : copyLink()} className="flex items-center justify-center gap-1.5 py-2 rounded-xl hover:bg-surface-container-low text-text-secondary">
           <Share2 className="w-4 h-4" /><span>{displayPost.shares_count || 0}</span>
         </button>
         <button type="button" onClick={toggleSave} className={`flex items-center justify-center gap-1.5 py-2 rounded-xl hover:bg-surface-container-low ${displayPost.is_saved_by_me ? 'text-primary' : 'text-text-secondary'}`} aria-pressed={Boolean(displayPost.is_saved_by_me)}>

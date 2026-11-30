@@ -8,7 +8,6 @@ import { usePlatform } from '../context/PlatformContext';
 const LoginPage = lazy(() => import('../pages/LoginPage'));
 const RegisterPage = lazy(() => import('../pages/RegisterPage'));
 const HomePage = lazy(() => import('../pages/HomePage'));
-const LandingPage = lazy(() => import('../pages/LandingPage'));
 const NotificationsPage = lazy(() => import('../pages/NotificationsPage'));
 
 const ProfilePage = lazy(() => import('../pages/ProfilePage'));
@@ -24,14 +23,20 @@ const SearchPage = lazy(() => import('../pages/SearchPage'));
 const ExplorePage = lazy(() => import('../pages/ExplorePage'));
 const ShopPage = lazy(() => import('../pages/ShopPage'));
 const SavedPage = lazy(() => import('../pages/SavedPage'));
+const AboutPage = lazy(() => import('../pages/PublicInfoPages').then((m) => ({ default: m.AboutPage })));
+const TermsPage = lazy(() => import('../pages/PublicInfoPages').then((m) => ({ default: m.TermsPage })));
+const AdvertisePage = lazy(() => import('../pages/PublicInfoPages').then((m) => ({ default: m.AdvertisePage })));
+const SitemapDirectoryPage = lazy(() => import('../pages/PublicInfoPages').then((m) => ({ default: m.SitemapDirectoryPage })));
+const PrivacyPage = lazy(() => import('../pages/PublicInfoPages').then((m) => ({ default: m.PrivacyPage })));
+const InvestorRelationsPage = lazy(() => import('../pages/PublicInfoPages').then((m) => ({ default: m.InvestorRelationsPage })));
 
 const IndexPage = () => {
   const { isAuthenticated, loading } = useAuth();const {settings}=usePlatform();
-  return loading ? <PageLoader /> : isAuthenticated ? settings?.default_feed==='explore'?<ExplorePage/>:<HomePage/> : <LandingPage />;
+  return loading ? <PageLoader /> : isAuthenticated && settings?.default_feed==='explore' ? <ExplorePage/> : <HomePage/>;
 };
 const VideoRoute = () => {
-  const { isAuthenticated, loading } = useAuth();
-  return loading ? <PageLoader /> : isAuthenticated ? <VideoPage /> : <PostPage />;
+  const { loading } = useAuth();
+  return loading ? <PageLoader /> : <VideoPage />;
 };
 const PricingRoute = () => {
   const { uploadLimitsEnabled } = usePlatform();
@@ -106,11 +111,24 @@ const AppRouter = () => {
           <Route path="/post/:id" element={<PostPage />} />
           <Route path="/posts/:id" element={<PostPage />} />
           <Route path="/shorts" element={<Navigate to="/videos" replace />} />
-          <Route path="/videos" element={<PrivateRoute><VideoPage /></PrivateRoute>} />
+          <Route path="/videos" element={<VideoPage />} />
           <Route path="/videos/:token" element={<VideoRoute />} />
           <Route path="/search" element={<PrivateRoute><SearchPage /></PrivateRoute>} />
           <Route path="/home" element={<HomePage />} />
           <Route path="/shop" element={<ShopPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/about-us" element={<Navigate to="/about" replace />} />
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/terms-and-conditions" element={<Navigate to="/terms" replace />} />
+          <Route path="/syarat-dan-ketentuan" element={<Navigate to="/terms" replace />} />
+          <Route path="/advertise" element={<AdvertisePage />} />
+          <Route path="/sitemaps" element={<SitemapDirectoryPage />} />
+          <Route path="/sitemap-directory" element={<Navigate to="/sitemaps" replace />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />
+          <Route path="/kebijakan-privasi" element={<Navigate to="/privacy" replace />} />
+          <Route path="/investor-relations" element={<InvestorRelationsPage />} />
+          <Route path="/investors" element={<Navigate to="/investor-relations" replace />} />
           <Route path="/saved" element={<PrivateRoute><SavedPage /></PrivateRoute>} />
           <Route path="/network" element={<PrivateRoute><FeaturePage page="network" /></PrivateRoute>} />
           <Route path="/jobs" element={<Navigate to="/" replace />} />

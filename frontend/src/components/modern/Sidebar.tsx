@@ -107,11 +107,11 @@ export default function Sidebar({
       {/* Footer support Links */}
       <div className="mt-auto border-t border-border-subtle/50 pt-4 px-2 flex flex-col gap-2.5">
         <button
-            onClick={() => onNavigate('home')}
+            onClick={() => {onCloseMobile?.();onNavigate('about');}}
             className="flex items-center gap-3 text-text-secondary hover:text-primary transition-colors text-sm text-left select-none cursor-pointer">
 
           <HelpCircle className="w-4 h-4 text-outline" />
-          <span className="text-xs font-semibold">{t("Support")}</span>
+          <span className="text-xs font-semibold">{t("About & Support")}</span>
         </button>
 
       </div>

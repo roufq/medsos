@@ -40,6 +40,8 @@ func Web() {
 	public.Get("embed/posts/{id}", socialController.EmbedPost)
 	public.Get("robots.txt", controllers.Robots)
 	public.Get("sitemap.xml", controllers.Sitemap)
+	public.Get("sitemaps.xml", controllers.Sitemap)
+	public.Get("Sitemaps.xml", controllers.Sitemap)
 
 	// Serve Frontend Static Assets
 	facades.Route().Static("frontend/dist", "./frontend/dist")

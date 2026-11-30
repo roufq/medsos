@@ -403,11 +403,19 @@ func (h *SocialController) Repost(c goravelhttp.Context) goravelhttp.Response {
 	return c.Response().Json(201, repost)
 }
 
+func (h *SocialController) PublicComments(c goravelhttp.Context) goravelhttp.Response {
+	return h.loadCommentsForViewer(c, 0)
+}
+
 func (h *SocialController) Comments(c goravelhttp.Context) goravelhttp.Response {
 	userID, err := authenticatedUserID(c)
 	if err != nil {
 		return c.Response().Json(401, goravelhttp.Json{"error": "Unauthorized"})
 	}
+	return h.loadCommentsForViewer(c, userID)
+}
+
+func (h *SocialController) loadCommentsForViewer(c goravelhttp.Context, userID int64) goravelhttp.Response {
 	postID, err := routePostID(c)
 	if err != nil {
 		return c.Response().Json(400, goravelhttp.Json{"error": "invalid post"})

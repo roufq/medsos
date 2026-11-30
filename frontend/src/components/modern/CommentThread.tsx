@@ -6,7 +6,7 @@ import { Send, Pencil, Trash2, CornerDownRight, ChevronDown, ChevronUp } from 'l
 import { postApi } from '../../api/postApi';
 import { useAuth } from '../../context/AuthContext';
 import { RichText, timeAgo } from '../../utils/postFormat';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { profileUrl } from '../../utils/profileUrl';
 
 interface CommentThreadProps {
@@ -20,6 +20,7 @@ const errorText = (error: any, fallback: string) => error?.response?.data?.error
 export default function CommentThread({ postId, postOwnerId, onCountChange }: CommentThreadProps) {
   const { t , language: uiLanguage} = useLanguage();
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [comments, setComments] = useState<any[]>([]);
   const [openReplies, setOpenReplies] = useState<Record<number, boolean>>({});
   const [hasMore, setHasMore] = useState(false);
@@ -37,7 +38,7 @@ export default function CommentThread({ postId, postOwnerId, onCountChange }: Co
   const load = async (beforeId?: number) => {
     setLoading(true);
     try {
-      const data = await postApi.getComments(postId, beforeId || null);
+      const data = await postApi.getComments(postId, beforeId || null, !user?.id);
       const items = data.comments || [];
       setComments((current) => (beforeId ? [...items, ...current] : items));
       setHasMore(Boolean(data.has_more));
@@ -50,9 +51,13 @@ export default function CommentThread({ postId, postOwnerId, onCountChange }: Co
 
   useEffect(() => {
     load();
-  }, [postId]);
+  }, [postId, user?.id]);
 
   const submit = async () => {
+    if (!user) {
+      navigate('/login');
+      return;
+    }
     const text = draft.trim();
     if (!text || submitting) return;
     setSubmitting(true);

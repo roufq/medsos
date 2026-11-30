@@ -18,7 +18,7 @@ const server=await createServer({
   },
   load(id){
    if(id===prefix+'state')return "export const state={user:{id:1,username:'member'},destination:null};";
-   if(id===prefix+'router')return "import {state} from 'virtual:home-navigation-state';export const useNavigate=()=>path=>{state.destination=path};export const useSearchParams=()=>[new URLSearchParams()];";
+   if(id===prefix+'router')return "import {state} from 'virtual:home-navigation-state';export const Link=()=>null;export const useNavigate=()=>path=>{state.destination=path};export const useSearchParams=()=>[new URLSearchParams()];";
    if(id===prefix+'auth')return "import {state} from 'virtual:home-navigation-state';export const useAuth=()=>({user:state.user});";
    if(id===prefix+'language')return "export const useLanguage=()=>({t:text=>text});";
    if(id===prefix+'unused')return 'export default function Unused(){return null}';

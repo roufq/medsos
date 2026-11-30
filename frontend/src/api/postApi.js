@@ -42,8 +42,8 @@ export const postApi = {
     const res = await api.post(`/posts/${id}/comment`, { content });
     return res.data;
   },
-	getComments: async (id, beforeId = null) => {
-		let url = `/posts/${id}/comments`;
+	getComments: async (id, beforeId = null, publicView = false) => {
+		let url = `${publicView ? '/public/posts' : '/posts'}/${id}/comments`;
 		if (beforeId) {
 			url += `?before_id=${beforeId}`;
 		}

@@ -14,4 +14,10 @@ export const pageCopy = {
   pricing: ['Paket', 'Pilih dukungan yang sesuai untuk perjalanan kreatif Anda.'],
   admin: ['Administrator', 'Kelola komunitas, dukung kreator, dan jaga ruang bersama.'],
   analytics: ['Analitik', 'Kenali perkembangan dan interaksi komunitas Anda.'],
+  about: ['About Us', 'Mengenal visi, misi, dan komunitas di balik postter.us.'],
+  terms: ['Terms and Conditions', 'Syarat dan ketentuan layanan penggunaan postter.us.'],
+  advertise: ['Advertise', 'Solusi kampanye iklan dan kemitraan brand di postter.us.'],
+  sitemaps: ['Sitemaps.xml Directory', 'Direktori peta situs dan indeks halaman publik postter.us.'],
+  privacy: ['Privacy Policy', 'Kebijakan privasi dan perlindungan data pengguna postter.us.'],
+  'investor-relations': ['Investor Relations', 'Informasi bisnis, tata kelola, dan hubungan investor postter.us.'],
 };

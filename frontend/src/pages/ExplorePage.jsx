@@ -18,7 +18,7 @@ const MORE_TOPICS=[['food','Kuliner'],['music','Musik'],['sport','Olahraga'],['n
 const count=(value, language)=>new Intl.NumberFormat(language === 'en' ? 'en-US' : 'id-ID',{notation:'compact',maximumFractionDigits:1}).format(value||0);
 const PAGE_SIZE=24;
 
-function ExplorePin({post,onUpdate,onNotice}) {
+function ExplorePin({post,onUpdate,onNotice,eager=false}) {
   const { t: translateUI , language: uiLanguage} = useLanguage();
 
   const {user}=useAuth();const navigate=useNavigate();
@@ -42,7 +42,7 @@ function ExplorePin({post,onUpdate,onNotice}) {
   return <article className="explore-pin">
     <div className={`explore-pin-media ${!thumbnail?'explore-pin-text':''}`}>
       <Link className="explore-pin-image-link" to={postUrl(post)} aria-label={`${translateUI("Buka postingan")} ${title}`}>
-        {thumbnail?<img src={thumbnail} alt={title} loading="lazy" decoding="async"/>:video?<video src={video.media_url} muted playsInline preload="metadata"/>:<div className="explore-text-preview"><Image size={24}/><strong>{title}</strong><p>{(post.content||'').slice(0,220)}</p></div>}
+        {thumbnail?<img src={thumbnail} alt={title} loading={eager?'eager':'lazy'} fetchPriority={eager?'high':undefined} decoding="async"/>:video?<video src={video.media_url} muted playsInline preload="metadata"/>:<div className="explore-text-preview"><Image size={24}/><strong>{title}</strong><p>{(post.content||'').slice(0,220)}</p></div>}
       </Link>
       {post.is_sponsored&&<span className="explore-sponsored">{translateUI("Iklan")}</span>}
       {video&&<span className="explore-video-badge"><Play size={12} fill="currentColor"/>{translateUI("Video")}</span>}
@@ -56,22 +56,21 @@ function ExplorePin({post,onUpdate,onNotice}) {
 export default function ExplorePage() {
   const { t: translateUI } = useLanguage();
 
-  const {user,loading:authLoading}=useAuth();const [params,setParams]=useSearchParams();
+  const {user}=useAuth();const [params,setParams]=useSearchParams();
   const topic=params.get('topic')||'all',sort=params.get('sort')||'latest',search=params.get('q')||'';
   const [view,setView]=useState('grid'),[posts,setPosts]=useState([]),[loading,setLoading]=useState(true),[loadingMore,setLoadingMore]=useState(false),[hasMore,setMore]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[retry,setRetry]=useState(0);
   const userId=user?.id;
-  const requestKey=JSON.stringify([topic,sort,search,userId,authLoading,retry]);
+  const requestKey=JSON.stringify([topic,sort,search,userId,retry]);
   const [loadedRequest,setLoadedRequest]=useState(requestKey);
   if(loadedRequest!==requestKey){setLoadedRequest(requestKey);setLoading(true);setError('');setPosts([]);setMore(false);setLoadingMore(false);}
   const generation=useRef(0);
   const nextOffset=useRef(0);
   const change=(key,value)=>{setParams(current=>{const next=new URLSearchParams(current);if(value==='all'||value==='latest'||!value)next.delete(key);else next.set(key,value);return next;});};
   useEffect(()=>{
-    if(authLoading)return;
     let active=true;const requests=generation;const version=++requests.current;
     postApi.explore({limit:PAGE_SIZE,offset:0,topic,sort,q:search},!userId).then(result=>{if(active&&generation.current===version){setPosts(result.posts||[]);nextOffset.current=(result.posts||[]).length;setMore(Boolean(result.has_more));}}).catch(e=>{if(active)setError(e.response?.data?.error||'Explore belum dapat dimuat.');}).finally(()=>{if(active)setLoading(false);});
     return()=>{active=false;requests.current=version+1;};
-  },[topic,sort,search,userId,authLoading,retry]);
+  },[topic,sort,search,userId,retry]);
   useEffect(()=>{if(!notice)return;const timer=setTimeout(()=>setNotice(''),3000);return()=>clearTimeout(timer);},[notice]);
   const more=async()=>{
     if(loadingMore||!hasMore)return;const version=generation.current;setLoadingMore(true);setError('');
@@ -84,7 +83,7 @@ export default function ExplorePage() {
     <div className="explore-toolbar"><div className="explore-topics" aria-label={translateUI("Kategori postingan")}>{TOPICS.map(([id,label])=><button key={id} className={topic===id?'selected':''} aria-pressed={topic===id} onClick={()=>change('topic',id)}>{translateUI(label)}</button>)}<label className="explore-more-topics"><select aria-label={translateUI("Kategori lainnya")} value={MORE_TOPICS.some(([id])=>id===topic)?topic:''} onChange={event=>change('topic',event.target.value)}><option value="" disabled>{translateUI("Lainnya")}</option>{MORE_TOPICS.map(([id,label])=><option key={id} value={id}>{translateUI(label)}</option>)}</select><ChevronDown size={13}/></label></div><div className="explore-controls"><div className="explore-view-switch"><button aria-label={translateUI("Tampilan grid")} aria-pressed={view==='grid'} onClick={()=>setView('grid')}><LayoutGrid size={17}/></button><button aria-label={translateUI("Tampilan daftar")} aria-pressed={view==='list'} onClick={()=>setView('list')}><List size={18}/></button></div><label className="explore-sort"><select aria-label={translateUI("Urutkan postingan")} value={sort} onChange={event=>change('sort',event.target.value)}><option value="latest">{translateUI("Terbaru")}</option><option value="popular">{translateUI("Terpopuler")}</option></select><ChevronDown size={13}/></label></div></div>
     {search&&<p className="explore-query">{translateUI("Hasil untuk")} <strong>“{search}”</strong><button onClick={()=>change('q','')}>{translateUI("Hapus pencarian")}</button></p>}
     {error&&<div className="explore-error" role="alert">{translateUI(error)}<button onClick={()=>posts.length?more():setRetry(value=>value+1)}>{translateUI("Coba lagi")}</button></div>}
-    {loading?<div className="explore-loading" role="status"><Loader2 size={24} className="animate-spin"/><span>{translateUI("Menjelajahi postingan…")}</span></div>:posts.length?(view==='grid'?<MasonryGrid items={posts} renderItem={post=><ExplorePin key={post.id} post={post} onUpdate={update} onNotice={setNotice}/>}/>:<div className="explore-list">{posts.map(post=><ExplorePin key={post.id} post={post} onUpdate={update} onNotice={setNotice}/>)}</div>):!error&&<div className="explore-empty"><Image size={34}/><h2>{translateUI("Belum ada postingan untuk pilihan ini.")}</h2><p>{translateUI("Coba topik lain atau kembali ke semua postingan.")}</p><button onClick={()=>setParams({})}>{translateUI("Lihat semua")}</button></div>}
+    {loading?<div className="explore-loading" role="status"><Loader2 size={24} className="animate-spin"/><span>{translateUI("Menjelajahi postingan…")}</span></div>:posts.length?(view==='grid'?<MasonryGrid items={posts} renderItem={(post,idx)=><ExplorePin key={post.id} post={post} onUpdate={update} onNotice={setNotice} eager={idx===0}/>}/>:<div className="explore-list">{posts.map((post,idx)=><ExplorePin key={post.id} post={post} onUpdate={update} onNotice={setNotice} eager={idx<4}/>)}</div>):!error&&<div className="explore-empty"><Image size={34}/><h2>{translateUI("Belum ada postingan untuk pilihan ini.")}</h2><p>{translateUI("Coba topik lain atau kembali ke semua postingan.")}</p><button onClick={()=>setParams({})}>{translateUI("Lihat semua")}</button></div>}
     {hasMore&&!loading&&<button className="explore-load-more" onClick={more} disabled={loadingMore}>{loadingMore?<><Loader2 size={16} className="animate-spin"/>{translateUI("Memuat…")}</>:translateUI("Lihat lebih banyak")}</button>}
     {notice&&<div className="explore-notice" role="status">{translateUI(notice)}</div>}
   </section></AppLayout>;

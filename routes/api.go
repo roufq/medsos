@@ -63,7 +63,11 @@ func Api() {
 		public.Get("public/explore", controllers.Explore)
 		public.Get("public/trending-topics", controllers.TrendingTopics)
 		public.Get("public/posts/{id}", postController.PublicPost)
+		public.Get("public/posts/{id}/comments", socialController.PublicComments)
 		public.Get("public/users/{id}", controllers.PublicProfile)
+		public.Get("public/suggestions", networkController.PublicSuggestions)
+		public.Get("public/sitemap-directory", controllers.SitemapDirectory)
+		public.Post("public/advertise-inquiry", controllers.SubmitAdvertiseInquiry)
 	})
 
 	api.Middleware(middleware.RateLimit("traffic", 90, time.Minute)).Post("traffic", controllers.RecordTraffic)

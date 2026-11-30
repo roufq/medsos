@@ -93,6 +93,7 @@ const HomePage = () => {
   });
 
   const handleFollowSuggestion = async (userId) => {
+    if (!user) { navigate('/login'); return; }
     if (followedUsers.includes(userId)) return;
     try {
       await userApi.follow(userId);
@@ -123,7 +124,7 @@ const HomePage = () => {
             hasMore={hasMore}
             loadingMore={loadingMore}
           /></div>}
-          {user && <RightSidebar posts={posts} followedUsers={followedUsers} onFollowSuggestion={handleFollowSuggestion} onNavigate={goTo} onOpenProfile={(id) => navigate(`/profile/${id}`)} />}
+          <RightSidebar posts={posts} followedUsers={followedUsers} onFollowSuggestion={handleFollowSuggestion} onNavigate={goTo} onOpenProfile={(id) => navigate(`/profile/${id}`)} />
         </div>
       )}
     </AppLayout>

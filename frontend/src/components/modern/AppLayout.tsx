@@ -6,7 +6,7 @@ import './ReferenceLayout.css';
 import { postUrl } from '../../utils/postUrl';
 import { profileUrl } from '../../utils/profileUrl';
 import { ReactNode, useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Phone, PhoneIncoming, PhoneOff, Video as VideoIcon } from 'lucide-react';
 import Header from './Header';
 import Brand from '../common/Brand';
@@ -35,6 +35,7 @@ interface AppLayoutProps {
 const ROUTES: Record<string, string> = {
   home: '/home', explore: '/explore', shop: '/shop', shorts: '/videos', videos: '/videos', network: '/network', messages: '/messages', saved: '/saved',
   settings: '/settings', pricing: '/pricing', admin: '/admin/dashboard', analytics: '/analytics',
+  about: '/about', terms: '/terms', advertise: '/advertise', sitemaps: '/sitemaps', privacy: '/privacy', 'investor-relations': '/investor-relations',
 };
 
 export function useAppNavigate() {
@@ -178,11 +179,11 @@ export default function AppLayout({ currentTab, children, onPostCreated, compose
         currentTab={isComposerOpen ? 'newpost' : currentTab}
         onRequestCreatePost={openComposer}
         onLogout={handleLogout}
-      /> : <header className="postter-guest-header"><Brand /><form className="explore-guest-search" onSubmit={event=>{event.preventDefault();navigate(`/explore?q=${encodeURIComponent(searchQuery.trim())}`);}}><input type="search" aria-label={translateUI("Cari postingan publik")} placeholder={translateUI("Cari postingan, kreator, atau topik…")} maxLength={120} value={searchQuery} onChange={event=>setSearchQuery(event.target.value)}/></form><nav><LanguageSwitch />{currentTab!=='explore'&&<a href="/explore">{translateUI("Explore")}</a>}<a href="/login">{translateUI("Masuk")}</a><a className="landing-primary" href="/register">{translateUI("Daftar")}</a></nav></header>}
+      /> : <header className="postter-guest-header"><Brand /><form className="explore-guest-search" onSubmit={event=>{event.preventDefault();navigate(`/explore?q=${encodeURIComponent(searchQuery.trim())}`);}}><input type="search" aria-label={translateUI("Cari postingan publik")} placeholder={translateUI("Cari postingan, kreator, atau topik…")} maxLength={120} value={searchQuery} onChange={event=>setSearchQuery(event.target.value)}/></form><nav><LanguageSwitch />{currentTab!=='home'&&<Link className="guest-nav-page" to="/home">{translateUI("Home")}</Link>}{currentTab!=='explore'&&<Link className="guest-nav-page" to="/explore">{translateUI("Explore")}</Link>}{currentTab!=='videos'&&<Link className="guest-nav-page" to="/videos">{translateUI("Video")}</Link>}{currentTab!=='shop'&&<Link className="guest-nav-page" to="/shop">{translateUI("Shop")}</Link>}<Link className="guest-nav-login" to="/login">{translateUI("Masuk")}</Link><Link className="landing-primary" to="/register">{translateUI("Daftar")}</Link></nav></header>}
       <main className={`poster-main ${wide ? 'poster-main-wide' : ''} ${currentTab === 'messages' ? 'poster-main-flush' : ''}`}>
         <Sidebar currentTab={currentTab} onNavigate={goTo} onRequestCreatePost={openComposer} onLogout={handleLogout} />
         {mobileOpen && <Sidebar currentTab={currentTab} onNavigate={goTo} onRequestCreatePost={openComposer} onLogout={handleLogout} mobileOpen onCloseMobile={() => setMobileOpen(false)} />}
-        <div className={`flex-grow min-w-0 ${currentTab === 'messages' ? 'h-full' : ''}`}>{currentTab !== 'messages' && <p className="postter-page-tagline">{translateUI(copy[1])}</p>}<GuestComposer/><AdPlacement placement="top_banner"/>{currentTab==='profile'&&<AdPlacement placement="profile"/>}{currentTab==='explore'&&<AdPlacement placement="explore"/>}{children}</div>
+        <div className={`flex-grow min-w-0 flex flex-col ${currentTab === 'messages' ? 'h-full' : ''}`}>{currentTab !== 'messages' && <p className="postter-page-tagline">{translateUI(copy[1])}</p>}<GuestComposer/><AdPlacement placement="top_banner"/>{currentTab==='profile'&&<AdPlacement placement="profile"/>}{currentTab==='explore'&&<AdPlacement placement="explore"/>}<div className="flex-1 min-w-0">{children}</div>{currentTab !== 'messages' && <footer className="mt-10 pt-5 pb-4 border-t border-border-subtle/40 text-xs text-text-secondary flex flex-wrap items-center justify-between gap-3"><div className="flex flex-wrap items-center gap-x-4 gap-y-2"><Link to="/about" className="hover:underline">{translateUI("About Us")}</Link><Link to="/terms" className="hover:underline">{translateUI("Terms & Conditions")}</Link><Link to="/privacy" className="hover:underline">{translateUI("Privacy Policy")}</Link><Link to="/advertise" className="hover:underline">{translateUI("Advertise")}</Link><Link to="/investor-relations" className="hover:underline">{translateUI("Investor Relations")}</Link><Link to="/sitemaps" className="hover:underline">{translateUI("Sitemaps Directory")}</Link></div><span>© {new Date().getFullYear()} {translateUI("postter.us. Semua hak dilindungi.")}</span></footer>}</div>
       </main>
       <MobileNav user={user} currentTab={isComposerOpen ? 'newpost' : currentTab} onCreate={openComposer} />
       {user && isComposerOpen && <CreatePostModal onTypeChange={onComposerTypeChange} initialType={setComposerType ? composerType : ownComposerType} isOpen={isComposerOpen} onClose={() => setComposer(false)} onSaved={(post) => (onPostCreated ? onPostCreated(post) : navigate(postUrl(post)))} />}

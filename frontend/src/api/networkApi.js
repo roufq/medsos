@@ -9,8 +9,8 @@ export const networkApi = {
     const res = await api.get('/network/requests');
     return res.data;
   },
-  getSuggestions: async () => {
-    const res = await api.get('/network/suggestions');
+  getSuggestions: async (publicView = false) => {
+    const res = await api.get(publicView ? '/public/suggestions' : '/network/suggestions');
     return res.data;
   },
   sendRequest: async (userId) => {
